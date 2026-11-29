@@ -1,0 +1,69 @@
+HTML code :
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Kartik Jha">
+    <meta name="description" content="Secure Bank loan calculator">
+    <title>Secure Bank Utility</title>
+</head>
+<body>
+      <h1> Secure Bank Loan Calculator</h1>
+    <label>Loan amount(₹)</label>
+    <input type="number" id="loan">
+    <br><br>
+    <label>Annual Interest Rate(%)</label>
+    <input type="number" id="rate">
+    <br><br>
+    <label>Loan Tenure(Years)</label>
+    <input type="number" id="years">
+    <br><br>
+    <button onclick="calculateLoan()">Calculate</button>
+    <h2 id="result"></h2>
+    <script src="script_S.js"></script>
+</body>
+</html>
+ 
+<script>
+var bankName = "Secure Bank";
+let customerEligible = false;
+const minimumSalary = 25000;
+ 
+function calculateLoan(){
+    let principal = Number(document.getElementById("loan").value);
+    let annualRate = Number(document.getElementById("rate").value);
+    let years = Number(document.getElementById("years").value);
+ 
+    let monthlyRate = annualRate/12/100;
+    let months = years*12;
+ 
+    let emi = (principal*monthlyRate*Math.pow(1+monthlyRate,months))/
+    (Math.pow(1+monthlyRate,months)-1);
+ 
+    if(principal<= 1000000)
+        customerEligible = true;
+    else
+        customerEligible = false;
+ 
+    let totalInterest = 0;
+    for(let i=1; i<=years; i++){
+        totalInterest += principal*annualRate/100;
+    }
+ 
+    let status;
+    switch(customerEligible){
+        case true:
+            status = "Eligible";
+            break;
+        default:
+            status = "Not Eligible";
+    }
+ 
+    document.getElementById("result").innerHTML =
+    "<b>Bank :</b> " + bankName +
+    "<br><b>Loan Status :</b>" + status +
+    "<br><b>Monthly EMI :</b> " + emi.toFixed(2) +
+    "<br><b>Total Estimated Interest :</b> ₹ " + totalInterest.toFixed(2);
+}
+</script>

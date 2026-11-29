@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase Online Store</title>
+    <link rel="stylesheet" href="style4.css">
+</head>
+<body>
+    <h1 id="title">ShopEase Online Store</h1>
+    <img src="images (1).jpg" id="productImage" width="250">
+    <br><br>
+    <button id="themeBtn">Change Theme</button>
+    <button id="addBtn">Add Product</button>
+    <button id="removeBtn">Remove Product</button>
+    <br><br>
+    <input type="text" id="productName" placeholder="Enter Product Name">
+    <p id="message"></p>
+    <ul id="productlist">
+        <li>Mobile</li>
+        <li>Laptop</li>
+    </ul>
+    <script src="script_4.js"></script>
+</body>
+</html>
+ 
+<style>
+body{
+    font-family: Arial;
+    padding: 20px;
+    background: white;
+    transition: 0.5s;
+}
+.dark{
+    background: #222;
+    color: white;
+}
+button{
+    padding: 10px;
+    margin: 5px;
+    cursor: pointer;
+}
+img{
+    border-radius: 10px;
+}
+li{
+    padding: 8px;
+}
+</style>
+ 
+<script>
+const title = document.getElementById("title");
+const image = document.querySelector("#productImage");
+const input = document.getElementById("productName");
+const list = document.getElementById("productlist");
+const message = document.getElementById("message");
+const themeBtn = document.getElementById("themeBtn");
+ 
+themeBtn.addEventListener("click", function(){
+    document.body.classList.toggle("dark");
+});
+ 
+image.addEventListener("mouseover", function(){
+   image.style.width = "500px";
+});
+ 
+image.addEventListener("mouseout", function(){
+   image.style.width = "250px";
+});
+ 
+input.addEventListener("keyup", function(){
+    message.innerHTML = "Typing: " + input.value;
+});
+ 
+input.addEventListener("change", function(){
+    message.innerHTML = "Input Changed";
+});
+ 
+title.addEventListener("dblclick", function(){
+    title.style.color = "red";
+});
+ 
+document.getElementById("addBtn").onclick = function(){
+    let item = document.createElement("li");
+    item.innerHTML = input.value;
+    list.appendChild(item);
+    input.value = "";
+};
+ 
+document.getElementById("removeBtn").onclick = function(){
+    if(list.lastElementChild){
+        list.removeChild(list.lastElementChild);
+    }
+};
+</script>
